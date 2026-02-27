@@ -1,0 +1,121 @@
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+
+background-image:url("../assets/background.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+min-height:100vh;
+}
+/* Portal container */
+
+.portal-container{
+text-align:center;
+padding:40px;
+margin-top:-60px;
+}
+
+/* Portal cards */
+
+.portal-cards{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:40px;
+}
+
+/* Card style */
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+width:280px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+
+.card button{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#0b3d91;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Outline button */
+
+.outline{
+background:white;
+border:2px solid #8e44ad;
+color:#8e44ad;
+}
+
+/* Login / signup container */
+
+.auth-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-top:80px;
+}
+
+/* Login card */
+
+.auth-card{
+background:white;
+padding:40px;
+border-radius:10px;
+width:350px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+
+.auth-card input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* Buttons */
+
+.auth-card button{
+margin-top:20px;
+width:100%;
+padding:10px;
+background:#5f27cd;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Links */
+
+span{
+color:#5f27cd;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* Back button */
+
+.back{
+position:absolute;
+top:20px;
+left:20px;
+background:none;
+border:none;
+color:white;
+font-size:14px;
+cursor:pointer;
+}
