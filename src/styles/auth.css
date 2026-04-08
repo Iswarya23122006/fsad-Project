@@ -2,10 +2,12 @@ body{
 margin:0;
 font-family:Arial, Helvetica, sans-serif;
 
-background-image:url("../assets/background.png");
+background-image:url("../assets/saas-bg.svg");
 background-size:cover;
-background-position:center;
+background-position:center bottom;
+background-attachment:fixed;
 background-repeat:no-repeat;
+background-color: #f8fafc;
 
 min-height:100vh;
 }
@@ -113,7 +115,9 @@ font-weight:bold;
 position:absolute;
 top:20px;
 left:20px;
-background:none;
+background:#0b3d91;
+padding:8px 16px;
+border-radius:6px;
 border:none;
 color:white;
 font-size:14px;

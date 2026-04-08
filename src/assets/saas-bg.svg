@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    <!-- Wave Gradients -->
+    <linearGradient id="wave-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="wave-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="wave-grad-3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity="0.05" flood-color="#0f172a" />
+    </filter>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1440" height="900" fill="url(#bg-grad)" />
+
+  <!-- Background subtly floating shapes (clouds/depth) -->
+  <path d="M 100 200 Q 250 150 400 300 Q 550 450 700 250 Q 850 50 1000 200 Q 1150 350 1300 150 L 1440 250 L 1440 900 L 0 900 Z" fill="url(#wave-grad-3)" />
+
+  <!-- Midground Wave -->
+  <path d="M 0 500 C 300 400 600 650 1000 500 C 1200 420 1350 550 1440 450 L 1440 900 L 0 900 Z" fill="url(#wave-grad-1)" filter="url(#soft-shadow)" />
+
+  <!-- Foreground Wave -->
+  <path d="M 0 650 C 400 750 800 500 1200 650 C 1300 700 1380 620 1440 680 L 1440 900 L 0 900 Z" fill="url(#wave-grad-2)" filter="url(#soft-shadow)" />
+
+
+
+  <!-- Decorative floating small accents/icons in the background sky -->
+  <g fill="#94a3b8" opacity="0.4">
+    <!-- Star / Plus icon 1 -->
+    <path d="M 1250 200 L 1255 210 L 1265 212 L 1257 218 L 1260 228 L 1250 223 L 1240 228 L 1243 218 L 1235 212 L 1245 210 Z" transform="scale(0.5) translate(1300, 200)" />
+    <!-- Circle highlight -->
+    <circle cx="1100" cy="300" r="4" fill="none" stroke="#94a3b8" stroke-width="2" />
+    <circle cx="950" cy="220" r="6" />
+    <!-- Little subtle path -->
+    <path d="M 1200 400 Q 1230 380 1260 410" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Left Side Accents -->
+  <g opacity="0.6">
+    <circle cx="200" cy="300" r="80" fill="none" stroke="#e0f2fe" stroke-width="1" />
+    <circle cx="200" cy="300" r="60" fill="none" stroke="#e0f2fe" stroke-width="2" />
+    
+    <path d="M 100 650 L 120 630 L 130 640 L 110 660 Z" fill="#bae6fd" />
+    <circle cx="150" cy="550" r="5" fill="#38bdf8" opacity="0.5" />
+    <rect x="80" y="700" width="40" height="6" rx="3" fill="#cbd5e1" transform="rotate(-15 80 700)" />
+  </g>
+
+</svg>

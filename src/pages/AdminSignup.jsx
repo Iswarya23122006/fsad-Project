@@ -53,31 +53,34 @@ const AdminSignup = () => {
     return true;
   };
 
-  const handleSignup = ()=>{
+  const handleSignup = async () => {
 
     if(!validateForm()) return;
 
-    let admins = JSON.parse(localStorage.getItem("admins")) || [];
+    try {
+      const response = await fetch("http://localhost:8081/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          role: "ADMIN"
+        }),
+      });
 
-    const exists = admins.find(a => a.email === form.email);
+      const data = await response.json();
 
-    if(exists){
-      alert("Admin already exists");
-      return;
+      if (response.ok) {
+        alert("Admin Signup Successful");
+        navigate("/admin-login");
+      } else {
+        alert(data.message || "Admin Signup failed");
+      }
+    } catch (error) {
+      console.error("Signup Error:", error);
+      alert("Network error. Please make sure the backend is running at http://localhost:8081");
     }
-
-    admins.push({
-      name:form.name,
-      email:form.email,
-      department:form.department,
-      password:form.password
-    });
-
-    localStorage.setItem("admins",JSON.stringify(admins));
-
-    alert("Admin Signup Successful");
-
-    navigate("/admin-login");
   };
 
   return (

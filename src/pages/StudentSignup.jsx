@@ -53,26 +53,34 @@ const StudentSignup = () => {
     return true;
   };
 
-  const handleSignup = ()=>{
+  const handleSignup = async () => {
 
     if(!validateForm()) return;
 
-    let users = JSON.parse(localStorage.getItem("students")) || [];
+    try {
+      const response = await fetch("http://localhost:8081/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          role: "STUDENT"
+        }),
+      });
 
-    const exists = users.find(u => u.email === form.email);
+      const data = await response.json();
 
-    if(exists){
-      alert("User already exists");
-      return;
+      if (response.ok) {
+        alert("Signup Successful");
+        navigate("/student-login");
+      } else {
+        alert(data.message || "Signup failed");
+      }
+    } catch (error) {
+      console.error("Signup Error:", error);
+      alert("Network error. Please make sure the backend is running at http://localhost:8081");
     }
-
-    users.push(form);
-
-    localStorage.setItem("students",JSON.stringify(users));
-
-    alert("Signup Successful");
-
-    navigate("/student-login");
   };
 
   return (
